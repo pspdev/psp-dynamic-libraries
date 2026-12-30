@@ -30,6 +30,7 @@ jobs:
 
       - name: ya2d via psp-pacman
         run: |
+          psp-pacman -R libzip
           psp-pacman -Syyu --noconfirm
           psp-pacman -S ya2d --noconfirm
 
