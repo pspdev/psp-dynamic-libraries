@@ -150,8 +150,8 @@ UmdKey umdkeys_OC_3_9B76B2318809[77] =
     {0x00000001, 0x70000000, {0x3A,0xBA,0x2E,0x14,0xC1,0x07,0x37,0x9F,0x5F,0x03,0x3F,0x79,0x4D,0xE0,0xCE,0x7E}},
 };
 
-// TA-095v4, Hong Kong unit data. 290B4B149F0C is this unit's Fuse ID.
-UmdKey umdkeys_HK_3_290B4B149F0C[77] =
+// TA-095v4, China unit data. 290B4B149F0C is this unit's Fuse ID.
+UmdKey umdkeys_CN_3_290B4B149F0C[77] =
 {
     {0x00000007, 0x80000000, {0x8E,0x43,0x32,0x80,0xD1,0xB0,0x04,0x2E,0x69,0x93,0x7B,0xF1,0x87,0x68,0x57,0xE4}},
     {0x0000000F, 0x80000000, {0x5D,0xBA,0xFE,0xA7,0xA9,0xFB,0x7D,0x9B,0x65,0x10,0x8B,0x6D,0xA7,0xDE,0x31,0x19}},
@@ -6055,10 +6055,10 @@ int __sceFactoryGetUMDKey(unsigned int part1, unsigned int part2, u8* out)
         {
             for (i = 0; i < 77; i++)
             {
-                if (umdkeys_HK_3_290B4B149F0C[i].t == part1 &&
-                    umdkeys_HK_3_290B4B149F0C[i].m == part2)
+                if (umdkeys_CN_3_290B4B149F0C[i].t == part1 &&
+                    umdkeys_CN_3_290B4B149F0C[i].m == part2)
                 {
-                    memcpy(out, umdkeys_HK_3_290B4B149F0C[i].key, 16);
+                    memcpy(out, umdkeys_CN_3_290B4B149F0C[i].key, 16);
                     return 0;
                 }
             }
@@ -6912,8 +6912,8 @@ int generate_thread(SceSize args, void *argp)
     {
         if (g_mb == TA_095v4)
         {
-            predata = predata_HK_3_290B4B149F0C;
-            m = mi_HK_3_290B4B149F0C;
+            predata = predata_CN_3_290B4B149F0C;
+            m = mi_CN_3_290B4B149F0C;
         }
         else
         {
